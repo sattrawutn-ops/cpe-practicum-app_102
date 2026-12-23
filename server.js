@@ -39,3 +39,13 @@ app.post("/api/tasks", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
+// 4. ลบรายการงานตาม ID (DELETE)
+app.delete("/api/tasks/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const index = tasks.findIndex((t) => t.id === id);
+  if (index === -1) {
+    return res.status(404).json({ error: "Task not found" });
+  }
+  const deleted = tasks.splice(index, 1);
+  res.json({ message: "Deleted successfully", task: deleted[0] });
+});
